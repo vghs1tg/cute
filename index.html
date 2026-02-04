@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi đến cậu 💌</title>
+    <!-- Import Font Cute -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Gradient */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            opacity: 0.8;
+            z-index: -2;
+            animation: gradientBG 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Icons Background */
+        .floating-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floater {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            font-size: 24px;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            width: 380px;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; /* For 3D flip effect */
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backface-visibility: hidden;
+            backdrop-filter: blur(5px);
+            border: 2px solid white;
+        }
+
+        /* Flip Logic */
+        #confession-card {
+            transform: rotateY(180deg);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #input-card {
+            transform: rotateY(0deg);
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .container.flipped #input-card {
+            transform: rotateY(-180deg);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .container.flipped #confession-card {
+            transform: rotateY(0deg);
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff6b81;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Special Font for the question */
+        .special-question {
+            font-family: 'Pacifico', cursive;
+            color: #ff4757;
+            font-size: 26px;
+            margin-top: 20px;
+            display: block;
+            text-shadow: 2px 2px 0px rgba(255,230,230,1);
+            transform: rotate(-2deg);
+        }
+
+        p {
+            color: #57606f;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 85%;
+            padding: 15px;
+            margin: 10px 0 25px 0;
+            border-radius: 50px;
+            border: 2px solid #ffeaa7;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            background: #fffdf2;
+        }
+
+        input:focus {
+            border-color: #ff6b81;
+            box-shadow: 0 0 10px rgba(255, 107, 129, 0.2);
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: white;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            font-size: 18px;
+        }
+
+        .yes {
+            background: #ff6b81;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .no {
+            background: #7bed9f;
+            color: #2f3542;
+            box-shadow: 0 5px 15px rgba(123, 237, 159, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            width: 320px;
+            text-align: center;
+            transform: scale(0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 4px solid #fff0f3;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 25px;
+            white-space: pre-line;
+            font-family: 'Pacifico', cursive; /* Cute font for modal result */
+            color: #ff6b81;
+        }
+
+        .modal-close {
+            background: #dfe4ea;
+            color: #2f3542;
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        
+        .modal-close:hover {
+            background: #ced6e0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Audio element (Hidden) - Free copyright music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/05/audio_6861a72d3f.mp3?filename=relaxing-music-vol1-124477.mp3" type="audio/mp3">
+    Trình duyệt của bạn không hỗ trợ phát nhạc.
+</audio>
+
+<div class="floating-container" id="floatingBg">
+    <!-- Elements will be added by JS -->
+</div>
+
+<div class="container" id="mainContainer">
+    <!-- Screen 1: Input Name -->
+    <div class="card" id="input-card">
+        <h1>Hi cậu 👋</h1>
+        <p>Trước khi bắt đầu,<br>cho tớ biết tên cậu là gì nhớ?</p>
+        <input type="text" id="nameInput" placeholder="Nhập tên cậu vào đây nè..." autocomplete="off">
+        <button class="primary-btn" onclick="goToConfession()">Tiếp tục ✨</button>
+    </div>
+
+    <!-- Screen 2: Confession (Hidden initially) -->
+    <div class="card" id="confession-card">
+        <h1 id="greetingTitle">Gửi đến cậu 💕</h1>
+        <p>
+            Tớ không giỏi nói mấy lời hoa mỹ…<br>
+            Nhưng tớ thật sự ghét cậu rất nhìu 🥺👉👈<br>
+            <span class="special-question">Cậu có ghét tớ khumm?</span>
+        </p>
+
+        <div class="buttons">
+            <button class="yes" onclick="yesClick()">Không thể ghét 😤</button>
+            <button class="no" onclick="noClick()">Ghét làm sao được 😜</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Modal -->
+<div class="modal-overlay" id="customModal">
+    <div class="modal-box">
+        <div class="modal-text" id="modalMessage"></div>
+        <button class="modal-close" onclick="closeModal()">Đóng lại</button>
+    </div>
+</div>
+
+<script>
+    let userName = "Cậu"; // Default name
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.volume = 0.5; // Set volume to 50%
+
+    // Function to create floating background elements
+    function createFloatingElements() {
+        const container = document.getElementById('floatingBg');
+        const icons = ['❤️', '✨', '🌸', '🐰', '🎀', '🍭', '☁️'];
+        const count = 20; // Number of floating items
+
+        for (let i = 0; i < count; i++) {
+            const el = document.createElement('div');
+            el.classList.add('floater');
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            
+            // Randomize position and animation properties
+            el.style.left = Math.random() * 100 + '%';
+            el.style.animationDuration = (Math.random() * 10 + 5) + 's'; // 5s to 15s
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px'; // 20px to 40px
+            
+            container.appendChild(el);
+        }
+    }
+
+    // Call creation function
+    createFloatingElements();
+
+    // Function to handle switching screens
+    function goToConfession() {
+        const input = document.getElementById('nameInput');
+        const container = document.getElementById('mainContainer');
+        const title = document.getElementById('greetingTitle');
+
+        if (input.value.trim() !== "") {
+            userName = input.value.trim();
+        }
+
+        // Update the title of the next screen to include the name
+        title.innerText = `Gửi đến ${userName} 💕`;
+
+        // Play music (User interaction allows this)
+        bgMusic.play().catch(error => {
+            console.log("Autoplay prevented. Music will play on next click.");
+        });
+
+        // Add class to trigger flip animation
+        container.classList.add('flipped');
+    }
+
+    // Allow pressing Enter to submit name
+    document.getElementById("nameInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            goToConfession();
+        }
+    });
+
+    // Modal Logic
+    function showModal(message) {
+        const modal = document.getElementById('customModal');
+        const modalMsg = document.getElementById('modalMessage');
+        
+        modalMsg.textContent = message;
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('customModal').classList.remove('active');
+    }
+
+    document.getElementById('customModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Button Actions
+    function yesClick() {
+        showModal("Biết mà hihi 🥰\n" + userName + " đáng yêu xỉu lun ó!");
+    }
+
+    function noClick() {
+        showModal("Lêu lêu 😜\nBiết thừa là " + userName + " hông ghét được tớ mà!");
+    }
+</script>
+
+</body>
+</html>
